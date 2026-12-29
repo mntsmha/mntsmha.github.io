@@ -1,0 +1,10 @@
+{
+  "name": "امتحان مدخل صيدلة — الجزء العربي",
+  "short_name": "مدخل صيدلة عربي",
+  "start_url": "/medkhal-ar/",
+  "scope": "/medkhal-ar/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [{ "src": "/medkhal-ar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

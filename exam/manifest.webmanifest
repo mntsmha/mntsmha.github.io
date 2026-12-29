@@ -1,0 +1,16 @@
+{
+  "name": "امتحان IT — ١٠٠ سؤال",
+  "short_name": "امتحان IT",
+  "description": "١٠٠ سؤال IT بتصحيح وسبب لكل إجابة، شغال من غير نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/exam/",
+  "scope": "/exam/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {"src": "/exam/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1117">
+<title>Pharmacy Orientation — English MCQs</title>
+<link rel="manifest" href="/medkhal-en/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/medkhal-en/icon-512.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#0d1117;color:#e6edf3;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 34px);
+ max-width:640px;margin:0 auto;min-height:100vh;-webkit-text-size-adjust:100%}
+.bar{display:flex;align-items:center;justify-content:space-between;font-size:14px;
+ color:#8b949e;margin-bottom:10px;padding:0 2px}
+.bar b{color:#e6edf3;font-weight:600}
+.track{height:5px;background:#21262d;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#2ea043,#3fb950);transition:width .25s ease}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{display:inline-block;font-size:11.5px;color:#7d8590;background:#161b22;
+ border:1px solid #21262d;border-radius:99px;padding:3px 10px;line-height:1.5}
+.chip.star{color:#d29922;border-color:#3d2f0d;background:#1d1a0d}
+.qn{font-size:13px;color:#8b949e;margin-bottom:6px}
+.q{font-size:19px;line-height:1.5;font-weight:600;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:inherit;
+ background:#161b22;border:1.5px solid #21262d;border-radius:14px;padding:14px 15px;margin-bottom:10px;
+ color:#e6edf3;font-size:16.5px;line-height:1.45;font-family:inherit;cursor:pointer;
+ transition:background .12s,border-color .12s}
+.opt:active{background:#1c2430}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:#21262d;color:#8b949e;
+ font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt .tx{flex:1 1 auto;min-width:0;word-wrap:break-word;overflow-wrap:anywhere}
+.opt.right{border-color:#2ea043;background:rgba(46,160,67,.16)}
+.opt.right .k{background:#2ea043;color:#fff}
+.opt.wrong{border-color:#da3633;background:rgba(218,54,51,.14)}
+.opt.wrong .k{background:#da3633;color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.verdict{margin-top:6px;padding:13px 15px;border-radius:14px;font-size:15px;line-height:1.6;
+ background:#161b22;border:1px solid #21262d;color:#c9d1d9;display:none}
+.verdict.on{display:block}
+.verdict.ok{border-color:rgba(46,160,67,.5)}
+.verdict.no{border-color:rgba(218,54,51,.5)}
+.verdict .v{font-weight:700;display:block;margin-bottom:2px}
+.verdict.ok .v{color:#3fb950}
+.verdict.no .v{color:#f85149}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border-radius:14px;border:0;
+ background:#238636;color:#fff;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn:active{background:#2ea043}
+.btn.ghost{background:#21262d;color:#e6edf3}
+.hide{display:none}
+.end{text-align:center;padding-top:22px}
+.end .lbl{font-size:15px;color:#8b949e}
+.end .score{font-size:52px;font-weight:800;letter-spacing:-1px;margin:6px 0;direction:ltr}
+.end .sub{color:#8b949e;font-size:15px;margin-bottom:22px}
+.wrongs{margin-top:26px;text-align:inherit}
+.wrongs h3{font-size:15px;color:#8b949e;font-weight:600;margin:0 0 12px}
+.w{background:#161b22;border:1px solid #21262d;border-radius:14px;padding:13px 15px;margin-bottom:10px}
+.w .n{font-size:12px;color:#8b949e;margin-bottom:4px}
+.w .t{font-size:15px;line-height:1.45;margin-bottom:8px}
+.w .a{font-size:14.5px;color:#3fb950}
+.w .a b{font-weight:700}
+.off{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 6px);text-align:center;
+ font-size:11.5px;color:#3fb950;opacity:0;transition:opacity .3s;pointer-events:none}
+.off.on{opacity:.9}
+</style>
+</head>
+<body>
+<div class="bar"><span id="cnt" dir="ltr">1 / 100</span><span>Correct <b id="sc">0</b></span></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<div id="quiz">
+ <div class="chips"><span class="chip" id="chip"></span><span class="chip star hide" id="star">★ not in summary</span></div>
+ <div class="qn" id="qn"></div>
+ <p class="q" id="q"></p>
+ <div id="opts"></div>
+ <div class="verdict" id="rs"><span class="v" id="vd"></span></div>
+ <button class="btn hide" id="next">Next</button>
+</div>
+<div id="done" class="hide"></div>
+<div class="off" id="off">✓ Available offline</div>
+<script>
+var Q=[{"n":1,"q":"The word “Pharmacy” is derived from which language?","o":["Greek","French","Arabic","Latin"],"a":0,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":2,"q":"The Greek word “Pharmakon” means:","o":["Poison only","Medicine or drug","Food","Disease"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":3,"q":"Pharmacy is the art and science of:","o":["Diagnosing diseases only","Preparing, compounding and dispensing medications","Performing surgery","Manufacturing medical devices only"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":4,"q":"An occupation is best defined as:","o":["A professional ethical code","A university degree","A job by which somebody earns a living","A type of medicine"],"a":2,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":5,"q":"A profession is characterized by:","o":["No special training","Specialized study, knowledge and ethical behavior","Only manual work","No licensing requirements"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":6,"q":"A pharmacist is primarily an expert on:","o":["Drugs and drug therapy","Accounting","Buildings","Agriculture"],"a":0,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":7,"q":"Which of the following is a natural source of drugs?","o":["Plastic","Steel","Glass","Plants"],"a":3,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":8,"q":"A synthetic drug is produced mainly by:","o":["Animal breeding","Chemical synthesis","Direct collection from plants","Drying herbs"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":9,"q":"A semi-synthetic drug is generally produced by:","o":["Only extracting water","Grinding minerals","Mixing two brands","Chemical modification of a natural substance"],"a":3,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":10,"q":"Which is given in the lecture as an example of a synthetic drug?","o":["Penicillin G","Aspirin","Insulin","Ampicillin"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":11,"q":"Which is given in the lecture as an example of a semi-synthetic drug?","o":["Glucose","Aspirin","Ampicillin","Water"],"a":2,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":12,"q":"A medicine is a drug that has:","o":["A definite form and dose for therapeutic use","No therapeutic purpose","No definite dose","Only a chemical name"],"a":0,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":13,"q":"OTC stands for:","o":["Oral Treatment Course","On The Clinic","Over The Counter","Official Therapeutic Compound"],"a":2,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":14,"q":"An OTC drug can generally be dispensed:","o":["Only in hospitals","Without a prescription","Only by injection","Only by surgery"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":15,"q":"A prescribed drug is dispensed:","o":["Only for animals","Only in supermarkets","Without any instructions","Only with a prescription"],"a":3,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":16,"q":"The chemical name of a drug indicates its:","o":["Market price","Chemical structure","Package color","Manufacturer"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":17,"q":"The generic name is the name given to the compound during:","o":["Marketing","Early investigation","Packaging","Prescription renewal"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":18,"q":"The official name of a drug is given in the:","o":["Newspaper","Pharmacopoeia","Advertisement","Patient leaflet only"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":19,"q":"The brand name is the:","o":["Name of the disease","Name of the prescriber","Chemical structure","Trade name in the market"],"a":3,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":20,"q":"Which activity is within the scope of pharmacy?","o":["Performing all surgeries","Building hospitals","Issuing driving licenses","Interpreting prescription orders"],"a":3,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":21,"q":"Which of the following is part of the scope of pharmacy?","o":["Aircraft maintenance","Compounding","Weather forecasting","Road construction"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":22,"q":"Providing medication information is a role of the:","o":["Pharmacist","Pilot","Mechanic","Architect"],"a":0,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":23,"q":"Which is a reason to choose pharmacy mentioned in the lecture?","o":["No patient contact ever","Diverse employment opportunities","No scientific study","No responsibility"],"a":1,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":24,"q":"Drug product selection and drug utilization review are included in:","o":["Accounting","Veterinary surgery only","Civil engineering","The scope of pharmacy"],"a":3,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":25,"q":"Which is NOT one of the drug names listed in the lecture?","o":["Geographical","Official","Chemical","Generic"],"a":0,"c":"Lecture 1 – Introduction to Pharmacy"},{"n":26,"q":"Which of the following is a pharmacy practice area?","o":["Air traffic control","Mining","Bridge design","Retail pharmacy"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":27,"q":"Which is another pharmacy practice area?","o":["Carpentry","Geology","Architecture","Hospital pharmacy"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":28,"q":"Community pharmacy mainly serves:","o":["The general public","Only laboratory animals","Only drug factories","Only university staff"],"a":0,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":29,"q":"A common activity in community pharmacy is:","o":["Performing major surgery","Dispensing prescriptions","Conducting road surveys","Manufacturing aircraft"],"a":1,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":30,"q":"OTC medicines are also called:","o":["Only topical creams","Official test chemicals","Operating theatre compounds","Over-the-counter medicines"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":31,"q":"Which is an additional community pharmacy service mentioned in the lecture?","o":["Radiotherapy planning","Performing surgery","Dental extraction","Measuring blood pressure"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":32,"q":"The pharmaceutical industry is involved in producing:","o":["Medications and healthcare products","Cars only","Building materials only","Textbooks only"],"a":0,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":33,"q":"R&D stands for:","o":["Research and Development","Regulation and Dispensing","Review and Diagnosis","Retail and Distribution"],"a":0,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":34,"q":"The R&D pharmacist helps to:","o":["Repair hospital elevators","Perform dental surgery","Design roads","Develop new drugs and dosage forms"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":35,"q":"QC stands for:","o":["Quick Consultation","Quantity Calculation","Quality Control","Qualified Clinic"],"a":2,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":36,"q":"Quality Control includes analysis of:","o":["Patient clothing","Drugs and raw materials","Hospital furniture","Medical staff schedules"],"a":1,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":37,"q":"QA stands for:","o":["Qualified Administration","Quantity Approval","Quick Analysis","Quality Assurance"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":38,"q":"Hospital pharmacy practice occurs mainly in:","o":["Schools only","Factories only","Airports only","Hospitals, clinics and nursing homes"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":39,"q":"Which is a responsibility of a hospital pharmacist mentioned in the lecture?","o":["Building laboratories","Diagnosing by X-ray","Preparing sterile preparations","Performing surgery"],"a":2,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":40,"q":"Clinical pharmacy is described as pharmacy practice:","o":["Only in warehouses","Only in factories","At the bedside of the patient","Only in drug advertisements"],"a":2,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":41,"q":"Clinical pharmacists often collaborate with:","o":["Only accountants","Only engineers","Physicians and other healthcare professionals","Only shopkeepers"],"a":2,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":42,"q":"TDM stands for:","o":["Total Dose Measurement","Treatment Delivery Method","Therapeutic Drug Monitoring","Technical Drug Manufacturing"],"a":2,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":43,"q":"DIC stands for:","o":["Drug Information Center","Dose Identification Code","Drug Injection Course","Daily Inspection Chart"],"a":0,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":44,"q":"A clinical pharmacist may participate in:","o":["Ward rounds","Road construction","Food packaging","Aircraft inspection"],"a":0,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":45,"q":"Academic pharmacy includes:","o":["Transport management","Retail sales only","Animal breeding only","Teaching and research"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":46,"q":"According to the lecture, academic pharmacists should hold:","o":["Master and Ph.D. degrees","Only a driving license","No academic degree","Only a high-school certificate"],"a":0,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":47,"q":"Nuclear pharmacy uses principles of pharmacy and:","o":["Meteorology","Civil engineering","Botany only","Nuclear chemistry"],"a":3,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":48,"q":"Radioactive drugs in nuclear pharmacy are used for:","o":["Cosmetics only","Diagnosis and therapy","Food coloring","Building construction"],"a":1,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":49,"q":"Veterinary pharmacy focuses on medicines for:","o":["Only plants","Only buildings","Animals","Only industrial machines"],"a":2,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":50,"q":"Which is listed as a field of pharmacy practice?","o":["Pharmacy informatics","Marine navigation","Astronomy","Structural engineering"],"a":0,"c":"Lecture 2 – Fields of Pharmacy Practice"},{"n":51,"q":"A prescription is a:","o":["Hospital admission card","Medical advertisement","Laboratory result","Written order to prescribe medication"],"a":3,"c":"Lecture 3 – Prescription"},{"n":52,"q":"A prescription may be issued by a registered:","o":["Pilot","Physician","Accountant","Architect"],"a":1,"c":"Lecture 3 – Prescription"},{"n":53,"q":"Which is a classification of drugs according to prescription?","o":["Prescribed drugs","Food additives only","Decorative drugs","Industrial paints"],"a":0,"c":"Lecture 3 – Prescription"},{"n":54,"q":"The two categories mentioned are prescribed and:","o":["Expired drugs","Imported drugs","Colored drugs","Non-prescribed drugs"],"a":3,"c":"Lecture 3 – Prescription"},{"n":55,"q":"Which item belongs to prescriber details?","o":["Drug color","Patient's weight","Treatment duration","Registration number"],"a":3,"c":"Lecture 3 – Prescription"},{"n":56,"q":"Which item belongs to patient details?","o":["Prescriber's registration number","Prescriber's telephone","Pharmacy license","Age"],"a":3,"c":"Lecture 3 – Prescription"},{"n":57,"q":"A complete prescription should include the:","o":["Date","Patient's favorite color","Pharmacy opening music","Weather"],"a":0,"c":"Lecture 3 – Prescription"},{"n":58,"q":"Medicine details should include the drug name and:","o":["Patient's occupation only","Dosage form and dose","Prescriber's hobby","Room number only"],"a":1,"c":"Lecture 3 – Prescription"},{"n":59,"q":"The prescriber's signature is usually placed:","o":["On the medicine box only","At the top of the patient file only","On the pharmacy door","At the bottom of the prescription"],"a":3,"c":"Lecture 3 – Prescription"},{"n":60,"q":"Superscription is the direction to the:","o":["Drug manufacturer","Hospital cleaner","Pharmacist","Patient's employer"],"a":2,"c":"Lecture 3 – Prescription"},{"n":61,"q":"The symbol Rx is associated with:","o":["Patient details","Superscription","Inscription","Subscription"],"a":1,"c":"Lecture 3 – Prescription"},{"n":62,"q":"Rx comes from the Latin word:","o":["Fiat","Mitte","Signa","Recipe"],"a":3,"c":"Lecture 3 – Prescription"},{"n":63,"q":"Inscription is the:","o":["Patient's signature","Date only","Body of the prescription","Prescriber's address"],"a":2,"c":"Lecture 3 – Prescription"},{"n":64,"q":"Inscription contains a list of:","o":["Pharmacy staff","Ingredients and their quantities","Patient relatives","Hospital departments"],"a":1,"c":"Lecture 3 – Prescription"},{"n":65,"q":"Subscription gives directions to the:","o":["Drug advertiser","Hospital visitor","Patient's employer","Pharmacist for preparing the prescription"],"a":3,"c":"Lecture 3 – Prescription"},{"n":66,"q":"Fiat means:","o":["Let them be made","Send","Take thou","Repeat tomorrow"],"a":0,"c":"Lecture 3 – Prescription"},{"n":67,"q":"Mitte means:","o":["Do not dispense","Take thou","Let them be made","Send"],"a":3,"c":"Lecture 3 – Prescription"},{"n":68,"q":"Transcription or Signa gives directions to the:","o":["Prescriber only","Patient","Manufacturer","Hospital manager"],"a":1,"c":"Lecture 3 – Prescription"},{"n":69,"q":"A simple prescription contains in its inscription:","o":["Exactly ten drugs","One or two drugs","Only four vehicles","No drugs"],"a":1,"c":"Lecture 3 – Prescription"},{"n":70,"q":"A compound prescription may contain how many parts?","o":["One","Four","Seven","Two"],"a":1,"c":"Lecture 3 – Prescription"},{"n":71,"q":"Which is one part of a compound prescription?","o":["Signature","Date","Address","Basis"],"a":3,"c":"Lecture 3 – Prescription"},{"n":72,"q":"The adjuvant is the material that:","o":["Dilutes the drug","Enhances the activity of the drug","Corrects bad features","Identifies the patient"],"a":1,"c":"Lecture 3 – Prescription"},{"n":73,"q":"The corrective is added to:","o":["Increase the patient's age","Correct bad features of the drug","Identify the pharmacy","Replace the prescriber's signature"],"a":1,"c":"Lecture 3 – Prescription"},{"n":74,"q":"The vehicle is added to:","o":["Change the patient's identity","Dilute the drug to a reasonable dose","Increase drug bitterness","Replace the active ingredient"],"a":1,"c":"Lecture 3 – Prescription"},{"n":75,"q":"Which is the correct sequence for handling a prescription at the start?","o":["Packaged, then received","Labeled, then written","Received, then read and checked","Dispensed, then prescribed"],"a":2,"c":"Lecture 3 – Prescription"},{"n":76,"q":"Drug substances are commonly administered as part of a:","o":["Pure metal","Medical instrument","Formulation","Food package"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":77,"q":"Which is a non-medicated agent used in formulations?","o":["Surgical instrument","Active drug only","Diagnostic machine","Preservative"],"a":3,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":78,"q":"One function of dosage forms is to provide:","o":["A substitute for diagnosis","A change in the patient's identity","A way to avoid labeling","Safe and convenient delivery with accurate dose"],"a":3,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":79,"q":"Coated tablets can protect drugs from:","o":["Allergic history","Bone fractures","Atmospheric oxygen or humidity","Sound waves"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":80,"q":"Enteric coating protects a drug from:","o":["Gastric fluid","Room lighting only","Skin friction","Air pressure"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":81,"q":"Flavoring agents or tablet coating may be used to mask:","o":["Patient age","Bitter taste, salty taste or odor","Drug dose","Prescription date"],"a":1,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":82,"q":"Which is an example of a clear liquid dosage form?","o":["Suppository","Syrup","Capsule","Tablet"],"a":1,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":83,"q":"Sustained-release tablets provide:","o":["Rate-controlled drug action","Drug sterilization","A change in drug name","Only topical action"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":84,"q":"Which is an example of topical drug action?","o":["Intramuscular injection","Oral capsule","Rectal enema","Ophthalmic preparation"],"a":3,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":85,"q":"Suppositories may be inserted into:","o":["The ear canal only","Rectal or vaginal body orifices","The stomach through a tube only","The bloodstream directly"],"a":1,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":86,"q":"The oral route means administration:","o":["By mouth","Into a vein","Through the skin","Into the rectum"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":87,"q":"Which is an oral dosage form?","o":["Patch","Enema","Capsule","Ointment"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":88,"q":"Parenteral administration includes:","o":["IV, IM and SC","Rectal and topical only","Oral and vaginal only","Nasal and oral only"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":89,"q":"IV stands for:","o":["Intravenous","Internal vaginal","Intramuscular","Intravascular skin"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":90,"q":"IM stands for:","o":["Intraocular","Intravenous","Intramuscular","Intranasal"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":91,"q":"SC stands for:","o":["Systemic compound","Sublingual capsule","Subcutaneous","Sterile cream"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":92,"q":"Which is a topical dosage form for the skin?","o":["Oral solution","Ointment","Capsule","Tablet"],"a":1,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":93,"q":"Transdermal drug delivery commonly uses a:","o":["Patch","Suppository","Lozenge","Syrup"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":94,"q":"Which pair represents rectal dosage forms?","o":["Suppositories and enemas","Tablets and capsules","Drops and sprays","Creams and lotions"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":95,"q":"Which is a vaginal dosage form?","o":["Oral capsule","Nasal spray","Pessary","Inhaler"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":96,"q":"According to physical form, dosage forms include:","o":["Only sterile and non-sterile","Only oral and injectable","Solid, liquid and semisolid","Only natural and synthetic"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":97,"q":"Which is a solid dosage form?","o":["Cream","Emulsion","Lotion","Granules"],"a":3,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":98,"q":"Which is a liquid dosage form?","o":["Solution","Powder","Ointment","Tablet"],"a":0,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":99,"q":"Which is a semisolid dosage form?","o":["Capsule","Granule","Cream","Syrup"],"a":2,"c":"Lecture 4 – Pharmaceutical Dosage Forms"},{"n":100,"q":"Which is an example of a molded solid dosage form?","o":["Emulsion","Solution","Lotion","Suppository"],"a":3,"c":"Lecture 4 – Pharmaceutical Dosage Forms"}];
+var L={"score": "Correct", "star": "★ not in summary", "next": "Next", "finish": "See result", "qn": "Question {n}", "right": "Correct ✓", "wrong": "Wrong — correct answer:", "yourscore": "Your score", "m1": "Excellent", "m2": "Good", "m3": "Pass — review your mistakes", "m4": "Needs revision", "restart": "Start again", "review": "Review mistakes", "wronglist": "Questions you got wrong", "perfect": "No mistakes.", "ar": false};
+var i=0,score=0,wrong=[],answered=false;
+function el(id){return document.getElementById(id)}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function render(){
+ var q=Q[i];answered=false;
+ el("chip").textContent=q.c;
+ el("star").className="chip star"+(q.s?"":" hide");
+ el("qn").textContent=L.qn.replace("{n}",L.ar?ar(q.n):q.n);
+ el("q").textContent=q.q;
+ el("cnt").textContent=(i+1)+" / "+Q.length;
+ el("fill").style.width=(i/Q.length*100)+"%";
+ var box=el("opts");box.innerHTML="";
+ var keys=["A","B","C","D"];
+ q.o.forEach(function(t,k){
+  var b=document.createElement("button");
+  b.className="opt";
+  b.innerHTML='<span class="k">'+keys[k]+'</span><span class="tx">'+esc(t)+'</span>';
+  b.onclick=function(){pick(k)};
+  box.appendChild(b);
+ });
+ el("rs").className="verdict";
+ el("next").className="btn hide";
+ window.scrollTo(0,0);
+}
+function pick(k){
+ if(answered)return;answered=true;
+ var q=Q[i],btns=el("opts").children,ok=(k===q.a);
+ for(var j=0;j<btns.length;j++){btns[j].disabled=true}
+ btns[q.a].className="opt right";
+ if(!ok)btns[k].className="opt wrong";
+ if(ok){score++;el("sc").textContent=L.ar?ar(score):score}
+ else{wrong.push(q)}
+ el("rs").className="verdict on "+(ok?"ok":"no");
+ el("vd").textContent=ok?L.right:(L.wrong+" "+["A","B","C","D"][q.a]+") "+q.o[q.a]);
+ el("next").textContent=(i===Q.length-1)?L.finish:L.next;
+ el("next").className="btn";
+}
+el("next").onclick=function(){
+ if(i===Q.length-1){finish();return}
+ i++;render();
+};
+function finish(){
+ el("quiz").className="hide";
+ var pct=Math.round(score/Q.length*100);
+ var msg=pct>=90?L.m1:pct>=75?L.m2:pct>=60?L.m3:L.m4;
+ var h='<div class="end"><div class="lbl">'+L.yourscore+'</div>';
+ h+='<div class="score">'+score+' / '+Q.length+'</div>';
+ h+='<div class="sub">'+pct+'% · '+msg+'</div>';
+ h+='<button class="btn" onclick="restart()">'+L.restart+'</button>';
+ h+='<button class="btn ghost" onclick="review()">'+L.review+' ('+(L.ar?ar(wrong.length):wrong.length)+')</button></div>';
+ h+='<div id="rev"></div>';
+ el("done").innerHTML=h;el("done").className="";
+ window.scrollTo(0,0);
+}
+function review(){
+ var h='<div class="wrongs"><h3>'+L.wronglist+'</h3>';
+ if(!wrong.length){h+='<div class="w">'+L.perfect+'</div>'}
+ wrong.forEach(function(q){
+  h+='<div class="w"><div class="n">'+L.qn.replace("{n}",L.ar?ar(q.n):q.n)+' · '+esc(q.c)+'</div>';
+  h+='<div class="t">'+esc(q.q)+'</div>';
+  h+='<div class="a"><b>'+["A","B","C","D"][q.a]+')</b> '+esc(q.o[q.a])+'</div></div>';
+ });
+ h+='</div>';
+ el("rev").innerHTML=h;
+ el("rev").scrollIntoView({behavior:"smooth"});
+}
+function restart(){
+ i=0;score=0;wrong=[];el("sc").textContent=L.ar?ar(0):"0";
+ el("done").className="hide";el("done").innerHTML="";
+ el("quiz").className="";render();
+}
+render();
+if('serviceWorker' in navigator){
+ window.addEventListener('load',function(){
+  navigator.serviceWorker.register('/medkhal-en/sw.js',{scope:'/medkhal-en/'}).then(function(){
+   if(navigator.serviceWorker.controller) el("off").className="off on";
+  }).catch(function(){});
+ });
+ navigator.serviceWorker.addEventListener('controllerchange',function(){el("off").className="off on"});
+}
+</script>
+</body>
+</html>
